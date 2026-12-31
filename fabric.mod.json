@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "pvpessentials",
+  "version": "1.0.0",
+  "name": "PvP Essentials",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pvpess.PvpEssentials"],
+    "modmenu": ["pvpess.ModMenuHook"]
+  },
+  "mixins": ["pvpess.mixins.json"],
+  "depends": { "minecraft": "1.21.11", "fabricloader": ">=0.17.0", "fabric-api": "*", "java": ">=21" }
+}

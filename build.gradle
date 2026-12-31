@@ -1,0 +1,15 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.20-SNAPSHOT' }
+version = '1.0.0'
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases/'; metadataSources { mavenPom(); artifact() } }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
+    modCompileOnly 'com.terraformersmc:modmenu:17.0.0'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+tasks.named('remapJar') { archiveFileName = 'PvP-Essentials.jar' }
+tasks.named('jar') { from 'NOTICE.txt' }
